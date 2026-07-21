@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Resume - Chris Vancura</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500&family=Source+Serif+4:opsz@8..60&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -11,8 +14,8 @@
 <header>
     <h1 class="highlight-text">Professional Resume</h1>
     <nav>
-        <a href="index.html">Resume</a> |
-        <a href="coverletter.html">Cover Letter</a> |
+        <a href="index.html" aria-current="page">Resume</a>
+        <a href="coverletter.html">Cover Letter</a>
         <a href="goals.html">Career Goals</a>
     </nav>
 </header>
@@ -20,71 +23,205 @@
 
 <main>
     <article>
-        <section class="resume-top">
-            <img src="images/SensorPhoto.JPG.png" alt="Profile photo of Chris Vancura" class="profile-image">
-            <div>
-                <h2>Experience and Skills</h2>
-                <p>Current Status: <span id="current-date"></span></p>
+        <section class="hero">
+            <div class="hero-top">
+                <img src="images/Headshotporfolio.png" alt="Profile photo of Chris Vancura" class="profile-image">
+                <div class="hero-heading">
+                    <p class="hero-status">Current Status: <span id="current-date"></span></p>
+                    <h2 class="hero-name">Chris Vancura</h2>
+                    <p class="hero-tagline">Founder, Basin Roots Precision Ag &mdash; building data systems for healthcare and working farms.</p>
+                </div>
+            </div>
 
-                <p><strong>Professional Summary:</strong><br>
-                Results-driven healthcare technology leader transitioning into data analytics, with 13+ years of experience bridging clinical operations, Epic EHR systems, and data-driven decision-making. Proven experience includes UAT leadership, HL7 data validation, and large-scale data reconciliation for high-impact initiatives. I am currently completing a B.S. in Data Analytics at <em>Western Governors University</em> (expected October 2026).</p>
+            <svg class="signal-wave" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                <polyline points="0,47 16,47 32,44 48,40 64,36 80,29 96,23 112,20 128,16 144,16 160,15 176,15 192,16 208,18 224,21 240,25 256,29 272,32 288,34 300,36"></polyline>
+            </svg>
+
+            <p class="hero-summary"><strong>Professional Summary:</strong> Results-driven healthcare technology leader transitioning into data analytics, with 13+ years of experience bridging clinical operations, Epic EHR systems, and data-driven decision-making. Proven experience includes UAT leadership, HL7 data validation, and large-scale data reconciliation for high-impact initiatives. I am currently completing a B.S. in Data Analytics at <em>Western Governors University</em> (expected November 2026).</p>
+
+            <div class="stat-row">
+                <div class="stat-chip">
+                    <span class="stat-value">13+</span>
+                    <span class="stat-label">Years Experience</span>
+                </div>
+                <div class="stat-chip">
+                    <span class="stat-value">3</span>
+                    <span class="stat-label">Sensors Deployed</span>
+                </div>
+                <div class="stat-chip">
+                    <span class="stat-value">~60</span>
+                    <span class="stat-label">Region Reached</span>
+                </div>
+                <div class="stat-chip">
+                    <span class="stat-value">Nov 2026</span>
+                    <span class="stat-label">Expected Grad</span>
+                </div>
             </div>
         </section>
 
-        <h3>Technical Skills</h3>
-        <ul>
-            <li>SQL, Python (Pandas, NumPy, Matplotlib), Excel (Power Query, Pivot Tables, XLOOKUP)</li>
-            <li>Tableau, Power BI, and Grafana dashboard development</li>
-            <li>Epic/KP HealthConnect, HL7 data standards, HIPAA compliance, and UAT/validation</li>
-            <li>Docker, Linux CLI, Proxmox VE, virtualization, TCP/IP, and VPN/Tailscale</li>
-            <li>LoRaWAN sensor integration, REST API integrations, and ETL pipelines</li>
-        </ul>
+        <section>
+            <h3>Origin Story</h3>
+            <p>I spent 13 years in sleep medicine, most of it inside Kaiser Permanente's clinical operations. Somewhere in the middle of leading a Somnoware-to-Epic systems integration and designing a train-the-trainer program that reached a 60-person region, I realized what actually pulled me through the work: turning messy, high-stakes data into something a person could act on.</p>
+            <p>In 2022 I started Sunset Basin Farms, a working farm in the Klamath Basin. By late 2025 I'd built something I hadn't planned on: a self-hosted sensor network that watches soil moisture, temperature, and salinity across the fields in real time &mdash; because I wanted to stop guessing about irrigation. That system became Basin Roots Precision Ag.</p>
+            <p>I'm finishing a B.S. in Data Analytics at WGU now, but the real education has been building this platform end to end &mdash; sensors, gateways, pipelines, dashboards, the failures and the fixes. It's the same instinct that made me good at clinical operations: don't guess when you can measure.</p>
+        </section>
 
         <section>
+            <h3>Featured Project: Basin Roots Precision Ag</h3>
+            <div class="project-header">
+                <img src="images/LogoDetailedWhiteGreen.png" alt="Basin Roots Precision Ag logo" class="project-logo">
+                <p><strong>Basin Roots Precision Ag</strong>, a division of Sunset Basin Farms LLC, launched November 2025.</p>
+            </div>
+            <p>A self-hosted precision-agriculture monitoring platform: LoRaWAN field sensors report through a cellular gateway to ChirpStack, over MQTT into Node-RED, into InfluxDB, and out to Grafana dashboards &mdash; all running on a Proxmox/Docker home-lab stack.</p>
+            <p class="project-why"><em>Built for farmers who need real data, not a subscription to a platform they can't see inside.</em></p>
+            <ul>
+                <li>Deployed a cellular LoRaWAN gateway with verified field range testing</li>
+                <li>Built reliability engineering: dead-man heartbeat monitoring (Uptime Kuma), automated nightly backups, and authentication hardening</li>
+                <li>Diagnosed and recovered a failed data-ingestion pipeline</li>
+                <li>Currently developing pilot pricing, client onboarding, and case studies for the Klamath Basin</li>
+            </ul>
+            <div class="project-gallery">
+                <figure>
+                    <img src="images/grafanascreenshot.png" alt="Grafana dashboard displaying Basin Roots precision agriculture sensor metrics" class="media-image">
+                    <figcaption>Live dashboard tracking soil moisture, temperature, conductivity, and battery health across field sensors</figcaption>
+                </figure>
+                <figure>
+                    <img src="images/NodeRedScreenShot.png" alt="Node-RED flow showing the Basin Roots sensor-to-dashboard data pipeline architecture" class="media-image">
+                    <figcaption>Production data pipeline with offline watchdogs, error handling, and automated dead-letter recovery</figcaption>
+                </figure>
+                <!-- PLACEHOLDER: add farm/sensor photo(s) here, e.g.:
+                <figure>
+                    <img src="images/REPLACE_WITH_FILENAME.jpg" alt="REPLACE: describe the farm or field sensor photo" class="media-image">
+                    <figcaption>REPLACE: caption for the farm or field sensor photo</figcaption>
+                </figure>
+                -->
+            </div>
+        </section>
+
+        <section>
+            <h3>Impact</h3>
+            <div class="stat-row">
+                <div class="stat-chip">
+                    <span class="stat-value">3</span>
+                    <span class="stat-label">Field Sensors Live</span>
+                </div>
+                <div class="stat-chip">
+                    <span class="stat-value">13+</span>
+                    <span class="stat-label">Years in Healthcare</span>
+                </div>
+                <div class="stat-chip">
+                    <span class="stat-value">~60</span>
+                    <span class="stat-label">Region Reached</span>
+                </div>
+                <div class="stat-chip">
+                    <span class="stat-value">6</span>
+                    <span class="stat-label">Pipeline Stages</span>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <p class="section-kicker">Background</p>
+            <h3>Technical Skills</h3>
+            <div class="skill-groups">
+                <div class="skill-group">
+                    <h4 class="skill-group-label">Data &amp; Analysis</h4>
+                    <div class="chip-row">
+                        <span class="chip">SQL</span>
+                        <span class="chip">Python (Pandas)</span>
+                        <span class="chip">Python (NumPy)</span>
+                        <span class="chip">Python (Matplotlib)</span>
+                        <span class="chip">Excel (Power Query)</span>
+                        <span class="chip">Excel (Pivot Tables)</span>
+                        <span class="chip">Excel (XLOOKUP)</span>
+                    </div>
+                </div>
+                <div class="skill-group">
+                    <h4 class="skill-group-label">BI &amp; Dashboards</h4>
+                    <div class="chip-row">
+                        <span class="chip">Tableau</span>
+                        <span class="chip">Power BI</span>
+                        <span class="chip">Grafana</span>
+                    </div>
+                </div>
+                <div class="skill-group">
+                    <h4 class="skill-group-label">Healthcare Systems</h4>
+                    <div class="chip-row">
+                        <span class="chip">Epic / KP HealthConnect</span>
+                        <span class="chip">HL7 Data Standards</span>
+                        <span class="chip">HIPAA Compliance</span>
+                        <span class="chip">UAT / Validation</span>
+                    </div>
+                </div>
+                <div class="skill-group">
+                    <h4 class="skill-group-label">Infrastructure</h4>
+                    <div class="chip-row">
+                        <span class="chip">Docker</span>
+                        <span class="chip">Linux CLI</span>
+                        <span class="chip">Proxmox VE</span>
+                        <span class="chip">Virtualization</span>
+                        <span class="chip">TCP/IP</span>
+                        <span class="chip">VPN / Tailscale</span>
+                    </div>
+                </div>
+                <div class="skill-group">
+                    <h4 class="skill-group-label">IoT &amp; Integration</h4>
+                    <div class="chip-row">
+                        <span class="chip">LoRaWAN Sensor Integration</span>
+                        <span class="chip">REST API Integrations</span>
+                        <span class="chip">ETL Pipelines</span>
+                    </div>
+                </div>
+            </div>
+
             <h3>Work History</h3>
-            <table>
-                <caption>Professional Background</caption>
-                <thead>
-                    <tr>
-                        <th>Organization</th>
-                        <th>Role</th>
-                        <th>Location</th>
-                        <th>Years</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>Klamath Sleep Medicine Center</td>
-                        <td>Polysomnographic Technologist (PRN)</td>
-                        <td>Klamath Falls, OR</td>
-                        <td>2025-Present</td>
-                    </tr>
-                    <tr>
-                        <td>Klamath Basin Behavioral Health</td>
-                        <td>HR Specialist (Benefits and HR Systems)</td>
-                        <td>Klamath Falls, OR</td>
-                        <td>2023-2025</td>
-                    </tr>
-                    <tr>
-                        <td>Kaiser Permanente (Regional)</td>
-                        <td>Clinical Manager, Sleep Services</td>
-                        <td>Regional</td>
-                        <td>2021-2022</td>
-                    </tr>
-                    <tr>
-                        <td>Kaiser Permanente</td>
-                        <td>Sleep Lab Supervisor</td>
-                        <td>Regional</td>
-                        <td>2019-2021</td>
-                    </tr>
-                    <tr>
-                        <td>Sunset Basin Farms</td>
-                        <td>Founder/Operator (IoT Data Engineering)</td>
-                        <td>Klamath Falls, OR</td>
-                        <td>2022-Present</td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="timeline-node node-clinical"></span>
+                    <div class="timeline-content">
+                        <p class="timeline-dates">2023-Present</p>
+                        <h4>Polysomnographic Technologist</h4>
+                        <p class="timeline-org">Klamath Sleep Medicine Center &middot; Klamath Falls, OR</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-node node-admin"></span>
+                    <div class="timeline-content">
+                        <p class="timeline-dates">Jul 2024-Feb 2025</p>
+                        <h4>HR Specialist (Benefits and HR Systems)</h4>
+                        <p class="timeline-org">Klamath Basin Behavioral Health &middot; Klamath Falls, OR</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-node node-clinical"></span>
+                    <div class="timeline-content">
+                        <p class="timeline-dates">2021-2022</p>
+                        <h4>Clinical Manager, Sleep Services</h4>
+                        <p class="timeline-org">Kaiser Permanente (Regional) &middot; Regional</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-node node-clinical"></span>
+                    <div class="timeline-content">
+                        <p class="timeline-dates">2019-2021</p>
+                        <h4>Sleep Lab Supervisor</h4>
+                        <p class="timeline-org">Kaiser Permanente &middot; Regional</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <span class="timeline-node node-farm"></span>
+                    <div class="timeline-content">
+                        <p class="timeline-dates">2022-Present</p>
+                        <h4>Founder/Operator (IoT Data Engineering)</h4>
+                        <p class="timeline-org">Sunset Basin Farms &middot; Klamath Falls, OR</p>
+                    </div>
+                </div>
+            </div>
+            <div class="timeline-legend">
+                <span class="legend-item"><span class="legend-dot node-clinical"></span>Clinical</span>
+                <span class="legend-item"><span class="legend-dot node-admin"></span>Healthcare Ops</span>
+                <span class="legend-item"><span class="legend-dot node-farm"></span>Farm &amp; Data</span>
+            </div>
         </section>
     </article>
 </main>
